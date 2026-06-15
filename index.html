@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0E1726">
+<title>Daybreak — Reclaim your focus</title>
+<meta name="description" content="Daybreak blocks distracting apps and limits your screen time — gently, on your own schedule. Private, ad-free, on-device.">
+<!-- Social preview (Open Graph) -->
+<meta property="og:title" content="Daybreak — Reclaim your focus">
+<meta property="og:description" content="Block distracting apps and limit screen time, gently and on your own schedule. Private. Ad-free.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --night:#0E1726; --night2:#16213a; --surface:#1B2A4A;
+    --amber:#E8915B; --coral:#F2A98C; --violet:#6B5B95;
+    --ink:#F4EFE8; --muted:#9AA4B8; --line:#293650;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--night); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  .serif{font-family:Georgia,"Times New Roman",serif;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  .btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(160deg,var(--amber),var(--coral));
+       color:#0E1726;font-weight:700;padding:15px 28px;border-radius:14px;border:none;cursor:pointer;font-size:16px;
+       transition:transform .15s ease, box-shadow .15s ease; box-shadow:0 8px 30px rgba(232,145,91,.35);}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(232,145,91,.5);}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;}
+  .btn.ghost:hover{border-color:var(--amber);}
+  /* Google Play badge (swap for the OFFICIAL badge image from Google Play brand resources before launch). */
+  .store-badge{display:inline-flex;align-items:center;gap:12px;background:#000;border:1px solid #333;border-radius:14px;padding:11px 22px;color:#fff;transition:transform .15s,border-color .15s;}
+  .store-badge:hover{transform:translateY(-2px);border-color:#666;}
+  .store-badge svg{width:26px;height:26px;flex:0 0 auto;}
+  .store-badge .l1{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#cfcfcf;line-height:1.1;}
+  .store-badge .l2{font-size:19px;font-weight:700;line-height:1.15;}
+
+  /* ---- NAV ---- */
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(14,23,38,.7);border-bottom:1px solid var(--line);}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;}
+  .brand svg{width:30px;height:30px;}
+  .navlinks{display:flex;gap:26px;align-items:center;color:var(--muted);font-size:15px;}
+  .navlinks a:hover{color:var(--ink);}
+  @media(max-width:720px){.navlinks{display:none;}}
+
+  /* ---- HERO ---- */
+  .hero{position:relative;padding:90px 0 70px;text-align:center;overflow:hidden;}
+  .hero:before{content:"";position:absolute;inset:0;z-index:-1;
+    background:
+      radial-gradient(70% 50% at 50% 0%, rgba(232,145,91,.30), transparent 70%),
+      radial-gradient(60% 45% at 50% 18%, rgba(107,91,149,.35), transparent 75%),
+      linear-gradient(180deg, var(--night) 40%, var(--night2) 100%);}
+  .hero h1{font-size:clamp(40px,8vw,76px);line-height:1.05;font-weight:700;letter-spacing:-.02em;}
+  .hero h1 .accent{background:linear-gradient(160deg,var(--amber),var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero p.sub{color:var(--muted);font-size:clamp(17px,2.4vw,21px);max-width:620px;margin:22px auto 32px;}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .soon{color:var(--muted);font-size:13.5px;margin-top:16px;}
+
+  /* ---- PHONE MOCKUP (the real blocker screen) ---- */
+  .phone{width:270px;height:560px;margin:54px auto 0;border-radius:42px;padding:12px;
+    background:#05080f;box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 2px #1c2740;position:relative;}
+  .screen{width:100%;height:100%;border-radius:32px;overflow:hidden;position:relative;
+    background:linear-gradient(180deg,#0E1726 0%,#16213A 28%,#1B2A4A 50%,#6B5B95 78%,#E8915B 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 20px;text-align:center;}
+  .screen .sun{width:64px;height:64px;margin-bottom:14px;}
+  .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;color:#0E1726;
+    background:var(--amber);padding:5px 13px;border-radius:100px;margin-bottom:20px;}
+  .screen h3{font-family:Georgia,serif;color:#fff;font-size:21px;line-height:1.25;margin-bottom:8px;}
+  .screen .small{color:#9AA4B8;font-size:12.5px;margin-bottom:34px;}
+  .screen .b1{width:100%;background:var(--amber);color:#0E1726;font-weight:700;padding:13px;border-radius:13px;font-size:14px;}
+  .screen .b2{width:100%;color:#EAEFF7;border:1px solid rgba(255,255,255,.4);padding:11px;border-radius:13px;font-size:12.5px;margin-top:12px;}
+  .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:120px;height:24px;background:#05080f;border-radius:0 0 16px 16px;z-index:2;}
+
+  /* ---- SECTIONS ---- */
+  section{padding:74px 0;}
+  .eyebrow{color:var(--amber);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;text-align:center;}
+  .h2{font-size:clamp(28px,5vw,42px);font-weight:700;letter-spacing:-.02em;text-align:center;margin:10px 0 14px;}
+  .lead{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 48px;font-size:18px;}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+  .card{background:var(--night2);border:1px solid var(--line);border-radius:20px;padding:28px;transition:transform .2s, border-color .2s;}
+  .card:hover{transform:translateY(-4px);border-color:rgba(232,145,91,.4);}
+  .card .ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:linear-gradient(160deg, rgba(232,145,91,.22), rgba(107,91,149,.22));margin-bottom:16px;}
+  .card h3{font-size:20px;margin-bottom:8px;}
+  .card p{color:var(--muted);font-size:15.5px;}
+
+  /* ---- PRIVACY BAND ---- */
+  .band{background:linear-gradient(160deg, rgba(107,91,149,.18), rgba(232,145,91,.10));border-block:1px solid var(--line);}
+  .band .wrap{text-align:center;}
+  .band .chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;}
+  .chip{background:var(--night);border:1px solid var(--line);border-radius:100px;padding:10px 18px;font-weight:600;font-size:14.5px;}
+
+  /* ---- PRICING ---- */
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;max-width:760px;margin:0 auto;}
+  .plan{background:var(--night2);border:1px solid var(--line);border-radius:20px;padding:30px;}
+  .plan.pro{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber) inset;}
+  .plan h3{font-size:22px;}
+  .plan .price{font-size:34px;font-weight:700;margin:6px 0 18px;}
+  .plan .price span{font-size:15px;color:var(--muted);font-weight:400;}
+  .plan ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+  .plan li{display:flex;gap:10px;color:var(--muted);font-size:15.5px;}
+  .plan li b{color:var(--ink);font-weight:600;}
+  .tick{color:var(--amber);font-weight:800;}
+
+  /* ---- WAITLIST ---- */
+  .waitlist{text-align:center;}
+  .form{display:flex;gap:10px;max-width:460px;margin:26px auto 0;flex-wrap:wrap;justify-content:center;}
+  .form input{flex:1;min-width:220px;background:var(--night2);border:1px solid var(--line);border-radius:13px;
+    padding:15px 18px;color:var(--ink);font-size:16px;}
+  .form input::placeholder{color:var(--muted);}
+  .form input:focus{outline:none;border-color:var(--amber);}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14px;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
+  footer .links{display:flex;gap:22px;flex-wrap:wrap;}
+  footer a:hover{color:var(--ink);}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+</style>
+</head>
+<body>
+
+<!-- reusable sun mark -->
+<svg width="0" height="0" style="position:absolute"><defs><g id="sun">
+  <path fill="#1B2A4A" d="M16,62 Q54,58 92,62 L92,80 Q54,76 16,80 Z"/>
+  <path fill="#F2A98C" d="M54,28 A26,26 0 0 0 28,54 L54,54 Z"/>
+  <path fill="#E8915B" d="M54,28 A26,26 0 0 1 80,54 L54,54 Z"/>
+  <path fill="none" stroke="#E8915B" stroke-width="2" d="M16,62 Q54,58 92,62"/>
+  <path fill="none" stroke="#E8915B" stroke-width="2.5" stroke-linecap="round" d="M54,20 V13"/>
+  <path fill="none" stroke="#E8915B" stroke-width="2.5" stroke-linecap="round" d="M75,29 L80,24"/>
+  <path fill="none" stroke="#E8915B" stroke-width="2.5" stroke-linecap="round" d="M33,29 L28,24"/>
+  <path fill="none" stroke="#F2A98C" stroke-width="2" stroke-linecap="round" d="M84,54 H91"/>
+  <path fill="none" stroke="#F2A98C" stroke-width="2" stroke-linecap="round" d="M24,54 H17"/>
+</g></defs></svg>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><svg viewBox="0 0 108 108"><use href="#sun"/></svg> Daybreak</div>
+    <div class="navlinks">
+      <a href="#features">Features</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://play.google.com/store/apps/details?id=com.daybreak.app" target="_blank" rel="noopener" class="btn ghost" style="padding:9px 18px;">Get the app</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Reclaim your <span class="accent serif">focus.</span></h1>
+    <p class="sub">Daybreak blocks distracting apps and limits your screen time — gently, and on your own schedule. Private. Ad-free. On your phone.</p>
+    <div class="cta-row">
+      <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.daybreak.app" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E8915B" d="M3 2 L21 12 L3 22 Z"/></svg>
+        <span><span class="l1">Get it on</span><br><span class="l2">Google Play</span></span>
+      </a>
+      <a href="#features" class="btn ghost">See how it works</a>
+    </div>
+    <div class="soon">🌅 Free on Google Play · Android</div>
+
+    <!-- live mockup of the real blocker screen -->
+    <div class="phone reveal">
+      <div class="notch"></div>
+      <div class="screen">
+        <svg class="sun" viewBox="0 0 108 108"><use href="#sun"/></svg>
+        <span class="pill">FOCUS WINDOW</span>
+        <h3>This is your focus time.<br>Stay with it.</h3>
+        <div class="small">This app is shielded during your focus window.</div>
+        <div class="b1">Stay focused</div>
+        <div class="b2">Override anyway</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="eyebrow reveal">How it works</div>
+    <div class="h2 reveal">Structure that works <span class="serif">with</span> you</div>
+    <p class="lead reveal">Most phone use is autopilot. Daybreak adds a small, calm pause between the urge and the tap — so you decide how your day goes, not your notifications.</p>
+    <div class="features">
+      <div class="card reveal"><div class="ico">🛡️</div><h3>Focus Windows</h3><p>Block distracting apps during the moments that matter — your morning routine, deep work, dinner, bedtime.</p></div>
+      <div class="card reveal"><div class="ico">⏳</div><h3>Daily Usage Limits</h3><p>Give any app a daily budget. Hit the limit and it's shielded for the rest of the day. Resets each morning.</p></div>
+      <div class="card reveal"><div class="ico">🌤️</div><h3>A Mindful Override</h3><p>Really need in? You can — after a short, deliberate wait. A gentle pause, never a hard lockout.</p></div>
+      <div class="card reveal"><div class="ico">📈</div><h3>See What You Reclaim</h3><p>Watch your screen time drop and see how today compares to your average. Progress you can feel.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy" class="band">
+  <div class="wrap">
+    <div class="eyebrow reveal">Private by design</div>
+    <div class="h2 reveal">Your phone, your business</div>
+    <p class="lead reveal">Your schedules, blocked apps, and usage all stay on your device. Daybreak only checks which app is in the foreground to show the shield — it never reads your screen content, messages, or passwords.</p>
+    <div class="chips reveal">
+      <span class="chip">🔒 100% on-device</span>
+      <span class="chip">🚫 No ads</span>
+      <span class="chip">👤 No account</span>
+      <span class="chip">🙅 No data sold</span>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="eyebrow reveal">Pricing</div>
+    <div class="h2 reveal">Free to start</div>
+    <p class="lead reveal">Build the habit for free. Upgrade when you want more.</p>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>Free</h3>
+        <div class="price">€0</div>
+        <ul>
+          <li><span class="tick">✓</span> 2 focus windows</li>
+          <li><span class="tick">✓</span> 1 daily usage limit</li>
+          <li><span class="tick">✓</span> Screen-time stats</li>
+          <li><span class="tick">✓</span> Always ad-free</li>
+        </ul>
+      </div>
+      <div class="plan pro reveal">
+        <h3>Daybreak Pro</h3>
+        <div class="price">€2.50<span> / mo · or €24.99/yr</span></div>
+        <ul>
+          <li><span class="tick">✓</span> <b>Unlimited</b> focus windows</li>
+          <li><span class="tick">✓</span> <b>Unlimited</b> daily usage limits</li>
+          <li><span class="tick">✓</span> Custom cooldown (5–15 min)</li>
+          <li><span class="tick">✓</span> Everything in Free</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="get" class="waitlist">
+  <div class="wrap">
+    <svg viewBox="0 0 108 108" style="width:60px;height:60px;margin:0 auto 8px;display:block;"><use href="#sun"/></svg>
+    <div class="h2 reveal">Win the morning, win the day</div>
+    <p class="lead reveal">Daybreak is free on Google Play. Reclaim your focus today.</p>
+    <div class="reveal" style="display:flex;justify-content:center;">
+      <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.daybreak.app" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E8915B" d="M3 2 L21 12 L3 22 Z"/></svg>
+        <span><span class="l1">Get it on</span><br><span class="l2">Google Play</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg viewBox="0 0 108 108" style="width:24px;height:24px;"><use href="#sun"/></svg> Daybreak</div>
+    <div class="links">
+      <a href="https://kinglerapps.github.io/daybreak-privacy/">Privacy</a>
+      <a href="https://kinglerapps.github.io/daybreak-privacy/daybreak-tos.html">Terms</a>
+      <a href="mailto:KinglerApps@gmail.com">Contact</a>
+    </div>
+    <div>© 2026 KinglerApps</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
