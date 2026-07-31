@@ -168,10 +168,11 @@
   .plan .price span{font-size:15px;color:var(--muted);font-weight:400;}
   .plan .alt-prices{color:var(--muted);font-size:14px;margin:-10px 0 18px;}
 
-  /* Billing options. The per-month figure does the persuading — "€24.99 a year" is an amount you
-     have to do arithmetic on; "€2.08 a month" is a number you can feel against €3.99. Same order as
-     the in-app paywall (monthly → 6 months → yearly, yearly highlighted) so nothing is a surprise
-     after the install. */
+  /* Billing options. The per-month figure does the persuading — a yearly total is an amount you
+     have to do arithmetic on, while a monthly equivalent is a number you can feel against the
+     monthly price. Same order as the in-app paywall (monthly → 6 months → yearly, yearly
+     highlighted) so nothing is a surprise after the install.
+     Prices live in the markup only — never repeat them here, or they go stale silently. */
   .bills{display:flex;flex-direction:column;gap:10px;margin:4px 0 22px;}
   .bill{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
     border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:rgba(255,255,255,.02);}
