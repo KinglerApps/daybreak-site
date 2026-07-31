@@ -66,6 +66,26 @@
   @media(max-width:900px){.cta-row{justify-content:center;}}
   .soon{color:var(--muted);font-size:13.5px;margin-top:16px;}
 
+  /* Hero Foxi callout — the emotional hook, above the fold. A streak is a number;
+     a cub that reacts to your week is much harder to walk past. */
+  .hero-foxi{display:flex;align-items:center;gap:16px;margin:26px 0 30px;padding:14px 18px 14px 14px;
+    border:1px solid var(--line);border-radius:18px;max-width:520px;
+    background:linear-gradient(140deg, rgba(139,121,196,.20), rgba(232,145,91,.12));}
+  @media(max-width:900px){.hero-foxi{margin-inline:auto;text-align:left;}}
+  .hero-foxi-art{position:relative;flex:0 0 auto;width:74px;height:74px;border-radius:50%;
+    display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+    background:radial-gradient(circle at 50% 42%, rgba(232,145,91,.34), transparent 68%);}
+  .hero-foxi-art img{width:112%;max-width:none;display:block;transform:translateY(6%);
+    filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));}
+  .hero-foxi, .hero-foxi:hover{text-decoration:none;}
+  .hero-foxi{transition:border-color .2s ease, transform .2s ease;}
+  .hero-foxi:hover{border-color:rgba(232,145,91,.55);transform:translateY(-2px);}
+  .hero-foxi-text{display:block;}
+  .hero-foxi-text b{display:block;color:var(--ink);font-size:17px;font-weight:700;letter-spacing:-.01em;}
+  .hero-foxi-text .s{display:block;color:var(--muted);font-size:14.5px;margin-top:3px;line-height:1.45;}
+  @media(max-width:420px){.hero-foxi{gap:12px;padding:12px 14px;}
+    .hero-foxi-art{width:60px;height:60px;} .hero-foxi-text b{font-size:16px;}}
+
   /* PHONE MOCKUP */
   .phone{width:290px;max-width:80vw;aspect-ratio:290/590;margin:0 auto;border-radius:42px;padding:12px;
     background:#05080f;box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 0 0 2px #1c2740;position:relative;}
@@ -210,6 +230,13 @@
     <div>
       <h1>Reclaim your <span class="accent serif">focus.</span></h1>
       <p class="sub">Daybreak blocks distracting apps and limits your screen time — gently, and on your own schedule. Private. Ad-free. On your phone.</p>
+      <a class="hero-foxi reveal" href="#foxi">
+        <span class="hero-foxi-art"><img src="foxi-hero.png" alt="Foxi, Daybreak's fox cub companion"></span>
+        <span class="hero-foxi-text">
+          <b>Foxi's counting on you.</b>
+          <span class="s">Keep the focus time you set and your fox cub thrives. Let the week get away from you, and it notices.</span>
+        </span>
+      </a>
       <div class="cta-row">
         <a class="store-badge" href="https://play.google.com/store/apps/details?id=com.daybreakfocus.app" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#E8915B" d="M3 2 L21 12 L3 22 Z"/></svg>
