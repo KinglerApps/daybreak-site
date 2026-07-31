@@ -9,7 +9,7 @@
 <meta property="og:title" content="Daybreak — Reclaim your focus">
 <meta property="og:description" content="Block distracting apps — a calm pause between the urge and the tap. Private. Ad-free. On your phone.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="shots/shield.png">
+<meta property="og:image" content="shots/card-apps.png">
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root{
@@ -142,8 +142,10 @@
 
   /* SHOWCASE */
   .shots{display:flex;gap:20px;overflow-x:auto;padding:44px 4px 10px;scroll-snap-type:x mandatory;}
-  .shot{flex:0 0 auto;width:240px;scroll-snap-align:center;border-radius:26px;overflow:hidden;border:6px solid #05080f;
-    box-shadow:0 20px 50px rgba(0,0,0,.45);background:#05080f;}
+  /* These cards already contain a phone mockup, so the old 6px black bezel would have framed a
+     phone inside a phone. A thin card edge instead, and a little wider so the headline is readable. */
+  .shot{flex:0 0 auto;width:272px;scroll-snap-align:center;border-radius:20px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45);background:#05080f;}
   .shot img{width:100%;display:block;}
 
   /* PRIVACY */
@@ -332,11 +334,10 @@
     <div class="h2 reveal">Calm, clear, and yours</div>
   </div>
   <div class="wrap"><div class="shots">
-    <div class="shot reveal"><img src="shots/hook.png" alt="Daybreak onboarding" loading="lazy"></div>
-    <div class="shot reveal"><img src="shots/shield.png" alt="Focus shield" loading="lazy"></div>
-    <div class="shot reveal"><img src="shots/windows.png" alt="Focus windows" loading="lazy"></div>
-    <div class="shot reveal"><img src="shots/limits.png" alt="Daily usage limit" loading="lazy"></div>
-    <div class="shot reveal"><img src="shots/stats.png" alt="Screen-time stats" loading="lazy"></div>
+    <div class="shot reveal"><img src="shots/card-apps.png" alt="Focus windows and daily limits on the Daybreak home screen" loading="lazy"></div>
+    <div class="shot reveal"><img src="shots/card-friction.png" alt="The block screen: you're in a focus session, stay with it" loading="lazy"></div>
+    <div class="shot reveal"><img src="shots/card-focus.png" alt="A running focus session with a countdown and blocked apps" loading="lazy"></div>
+    <div class="shot reveal"><img src="shots/card-stats.png" alt="Screen-time stats showing reclaimed hours and a streak" loading="lazy"></div>
   </div></div>
 </section>
 
